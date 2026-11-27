@@ -11,7 +11,9 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.server.reactive.ServerHttpRequest;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.reactive.function.client.ClientResponse;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -198,19 +200,18 @@ public class GatewayController {
   }
 
   private boolean isHopByHop(String name) {
-    switch (name.toLowerCase()) {
-      case "connection":
-      case "keep-alive":
-      case "proxy-authenticate":
-      case "proxy-authorization":
-      case "te":
-      case "trailers":
-      case "transfer-encoding":
-      case "upgrade":
-        return true;
-      default:
-        return false;
-    }
+    return switch (name.toLowerCase()) {
+      case "connection",
+          "keep-alive",
+          "proxy-authenticate",
+          "proxy-authorization",
+          "te",
+          "trailers",
+          "transfer-encoding",
+          "upgrade" ->
+          true;
+      default -> false;
+    };
   }
 
   private MediaType contentType(MediaType mt) {
